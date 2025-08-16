@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ejemplos de Cordilleras</title>
+  <style>
+    :root{
+      --bordo:#7A1E33;        /* bordó principal */
+      --bordo-osc:#5b1526;    /* bordó más oscuro */
+      --bordo-claro:#9c2a45;  /* bordó más claro */
+      --hueso:#f7f3f2;        /* fondo suave */
+      --texto:#2b2b2b;
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial;
+      color:var(--texto);
+      background:linear-gradient(180deg, var(--hueso), #ffffff 50%, var(--hueso));
+    }
+
+    header{
+      background:linear-gradient(135deg, var(--bordo), var(--bordo-osc));
+      color:white;
+      padding:3rem 1rem 2.2rem;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+    }
+    header::after{
+      content:"";
+      position:absolute;
+      inset:auto -20% -35% -20%;
+      height:180px;
+      background:radial-gradient(60% 120% at 50% 50%, rgba(255,255,255,.12), transparent 60%);
+      transform:rotate(-6deg);
+      pointer-events:none;
+    }
+    h1{
+      margin:0 0 .4rem;
+      font-weight:800;
+      letter-spacing:.3px;
+    }
+    .sub{
+      margin:0;
+      opacity:.9;
+      font-weight:500;
+    }
+
+    .contenedor{
+      max-width:1100px;
+      margin:-2rem auto 3rem; /* sube las tarjetas hacia el header */
+      padding:0 1rem;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:1.25rem;
+    }
+    @media (max-width:900px){
+      .grid{grid-template-columns:repeat(2, 1fr);}
+    }
+    @media (max-width:620px){
+      .grid{grid-template-columns:1fr;}
+    }
+
+    .card{
+      background:white;
+      border-radius:18px;
+      box-shadow:0 10px 24px rgba(0,0,0,.08);
+      overflow:hidden;
+      border:1px solid rgba(122,30,51,.12);
+      display:flex;
+      flex-direction:column;
+      transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .card:hover{
+      transform:translateY(-4px);
+      box-shadow:0 16px 32px rgba(122,30,51,.25);
+      border-color:rgba(122,30,51,.35);
+    }
+
+    .thumb{
+      position:relative;
+      aspect-ratio:16/9;
+      overflow:hidden;
+      background:var(--bordo-claro);
+    }
+    .thumb img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      filter:saturate(1.05) contrast(1.02);
+      transition:transform .5s ease;
+    }
+    .card:hover .thumb img{ transform:scale(1.06); }
+
+    .etiqueta{
+      position:absolute;
+      bottom:.75rem;
+      left:.75rem;
+      background:rgba(122,30,51,.92);
+      color:white;
+      padding:.35rem .6rem;
+      border-radius:999px;
+      font-size:.78rem;
+      font-weight:600;
+      letter-spacing:.2px;
+      box-shadow:0 6px 16px rgba(0,0,0,.2);
+      backdrop-filter:saturate(1.2) blur(2px);
+    }
+
+    .cuerpo{
+      padding:1rem 1rem 1.1rem;
+      display:flex;
+      flex-direction:column;
+      gap:.5rem;
+    }
+    .titulo{
+      margin:.2rem 0 0;
+      font-size:1.15rem;
+      color:var(--bordo);
+      font-weight:800;
+      letter-spacing:.2px;
+    }
+    .desc{
+      margin:0;
+      line-height:1.6;
+    }
+
+    footer{
+      text-align:center;
+      padding:2rem 1rem 3rem;
+      color:rgba(0,0,0,.6);
+      font-size:.95rem;
+    }
+    .pill{
+      display:inline-block;
+      background:rgba(122,30,51,.1);
+      color:var(--bordo-osc);
+      padding:.5rem .8rem;
+      border-radius:999px;
+      border:1px solid rgba(122,30,51,.18);
+      font-weight:600;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Ejemplos de Cordilleras</h1>
+    <p class="sub">Selección de grandes sistemas montañosos del planeta</p>
+  </header>
+
+  <main class="contenedor">
+    <section class="grid">
+
+      <!-- Cordillera de los Andes -->
+      <article class="card">
+        <div class="thumb">
+          <!-- Puedes reemplazar estas URLs por imágenes propias si lo prefieres -->
+          <img src="aconcagua.jpeg" alt="Cordillera de los Andes">
+          <span class="etiqueta">Andes</span>
+        </div>
+        <div class="cuerpo">
+          <h2 class="titulo">Cordillera de los Andes</h2>
+          <p class="desc">"Es la cadena montañosa más extensa del mundo, con más de 7.000 km de longitud. Se extiende desde Venezuela hasta el sur de Argentina y Chile, recorriendo casi toda la costa occidental de Sudamérica. Su punto más alto es el Aconcagua, con 6.962."</p>
+        </div>
+      </article>
+
+      <!-- Himalaya -->
+      <article class="card">
+        <div class="thumb">
+          <img src="himalaya.jpeg" alt="Cordillera del Himalaya">
+          <span class="etiqueta">Himalaya</span>
+        </div>
+        <div class="cuerpo">
+          <h2 class="titulo">Himalaya</h2>
+          <p class="desc">"El Himalaya es la cordillera más alta del planeta se extiende por varios países de Asia, entre ellos India, Nepal, Bután, China y Pakistán. Su cumbre más elevada es el Monte Everest, con 8.849 metros, considerado el punto más alto de la Tierra."</p>
+        </div>
+      </article>
+
+      <!-- Montañas Rocosas -->
+      <article class="card">
+        <div class="thumb">
+          <img src="montañas rocosas.jpeg" alt="Montañas Rocosas">
+          <span class="etiqueta">Rocosas</span>
+        </div>
+        <div class="cuerpo">
+          <h2 class="titulo">Montañas Rocosas</h2>
+          <p class="desc">"Las Montañas Rocosas se extienden por el oeste de Norteamérica, atravesando Canadá y Estados Unidos. Se caracterizan por sus picos altos, bosques extensos y climas variados según la altitud. El punto más elevado es el Monte Elbert."</p>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <footer>
+    <span class="pill">Tema: Bordó</span>
+  </footer>
+
+</body>
+</html>
+
